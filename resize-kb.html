@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사진 용량 줄이기 - KB·픽셀 규격 맞추기 (증명사진·서류) | lheic</title>
+<meta name="description" content="사진 파일을 원하는 KB 이하로 줄이고 증명사진·서류 규격(3×4cm, 354×472px)에 맞춥니다. 서버 업로드 없이 브라우저에서만 처리하는 무료 도구입니다.">
+<meta property="og:title" content="사진 용량 줄이기 - KB·픽셀 규격 맞추기 | lheic">
+<meta property="og:description" content="관공서·취업·쇼핑몰 업로드용 사진을 목표 KB와 픽셀 규격에 맞춰 줄입니다. 파일은 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://lheic.com/resize-kb">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lheic.com/favicon-180.png">
+<link rel="canonical" href="https://lheic.com/resize-kb">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon-32.png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "사진 용량 줄이기 · 규격 맞추기",
+  "url": "https://lheic.com/resize-kb",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any modern browser",
+  "browserRequirements": "JavaScript와 Canvas를 지원하는 브라우저",
+  "isAccessibleForFree": true,
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "사진을 목표 KB 이하로 압축하고 증명사진·서류용 픽셀 규격에 맞추는 브라우저 도구입니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "용량이 목표 KB 이하로 줄지 않아요.",
+      "acceptedAnswer": { "@type": "Answer", "text": "가로·세로 픽셀을 지정하면 규격을 지키기 위해 크기를 줄이지 않습니다. 규격이 정해지지 않은 사진이라면 픽셀 칸을 비우고 다시 시도하세요. 그래도 줄지 않으면 목표 KB를 조금 높이거나 가로 픽셀을 1000px 이하로 지정해 보세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "증명사진 3×4cm는 몇 픽셀인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "300dpi 기준으로 354×472픽셀입니다. 여권용 3.5×4.5cm는 413×531픽셀입니다. 기관마다 요구하는 픽셀과 용량이 다르므로 제출처 안내문을 먼저 확인하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "아이폰 HEIC 사진도 줄일 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. HEIC/HEIF 파일을 그대로 올리면 브라우저 안에서 먼저 JPG로 풀어낸 뒤 목표 용량과 규격에 맞춰 다시 저장합니다. 파일은 서버로 전송되지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "사진이 서버에 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 처리는 이용자의 브라우저 메모리 안에서 이루어지며, 페이지를 닫으면 결과물도 사라집니다. 인터넷 연결을 끊어도 페이지를 연 뒤에는 변환이 동작합니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <p class="logo"><a href="/">lheic<span>.</span>com</a></p>
+      <p class="tagline">사진 도구함 · 사진은 서버로 전송되지 않습니다</p>
+    </div>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">HEIC 변환</a>
+      <a href="/resize-kb" aria-current="page">용량 줄이기</a>
+      <a href="/webp-to-jpg">WebP 변환</a>
+      <a href="/exif-remove">EXIF 삭제</a>
+      <a href="/tools">도구 전체</a>
+      <a href="/about">소개</a>
+      <a href="/contact">문의</a>
+      <a href="/index-en" hreflang="en" lang="en" class="nav-lang">English</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb" aria-label="현재 위치">
+    <a href="/">홈</a> / <a href="/tools">도구 전체</a> / <span aria-current="page">용량 줄이기</span>
+  </nav>
+</div>
+
+<main class="container">
+  <div class="page-head">
+    <h1 class="page-title">사진 용량 줄이기 · 증명사진 규격 맞추기</h1>
+    <p class="lead">관공서·취업 사이트가 요구하는 <strong>KB 용량</strong>과 <strong>가로×세로 픽셀</strong>에 사진을 맞춥니다. JPG·WebP로 다시 저장하며, 파일은 브라우저 밖으로 나가지 않습니다.</p>
+  </div>
+
+  <section class="tool-panel" aria-label="사진 용량 줄이기 도구">
+    <div id="resizeDrop" class="dropzone">
+      <input type="file" id="resizeInput" accept="image/*,.heic,.heif" hidden>
+      <div class="dropzone-content">
+        <p class="dropzone-title">줄일 사진을 여기에 끌어다 놓으세요</p>
+        <p class="dropzone-sub">또는 클릭해서 선택 · JPG · PNG · WebP · HEIC</p>
+      </div>
+    </div>
+
+    <p id="resizeSelected" class="hint" hidden></p>
+
+    <div class="field-grid">
+      <div class="field">
+        <label for="targetKb">목표 용량 (KB)</label>
+        <input type="number" id="targetKb" value="100" min="5" max="20000" step="1" inputmode="numeric">
+        <p class="hint">예: 100 → 100KB 이하</p>
+      </div>
+      <div class="field">
+        <label for="targetWidth">가로 (px)</label>
+        <input type="number" id="targetWidth" min="1" max="8000" step="1" inputmode="numeric" placeholder="비우면 원본 유지">
+      </div>
+      <div class="field">
+        <label for="targetHeight">세로 (px)</label>
+        <input type="number" id="targetHeight" min="1" max="8000" step="1" inputmode="numeric" placeholder="비우면 비율 유지">
+      </div>
+      <div class="field">
+        <label for="fitMode">규격에 맞추는 방법</label>
+        <select id="fitMode">
+          <option value="cover">꽉 채우고 자르기 (증명사진)</option>
+          <option value="contain">비율 유지, 여백 채우기</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="outFormat">출력 형식</label>
+        <select id="outFormat">
+          <option value="jpg">JPG (용량 조절 쉬움)</option>
+          <option value="webp">WebP (더 작게)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:16px;">
+      <span class="field-label">자주 쓰는 규격 (참고값 · 제출처 안내문 확인)</span>
+      <div class="chips">
+        <button type="button" class="chip" data-kb="100" data-w="354" data-h="472" data-fit="cover">증명사진 3×4cm · 100KB</button>
+        <button type="button" class="chip" data-kb="200" data-w="413" data-h="531" data-fit="cover">여권 3.5×4.5cm · 200KB</button>
+        <button type="button" class="chip" data-kb="50" data-w="354" data-h="472" data-fit="cover">반명함 3×4cm · 50KB</button>
+        <button type="button" class="chip" data-kb="500" data-w="1000" data-h="1000" data-fit="contain">스마트스토어 1000×1000 · 500KB</button>
+        <button type="button" class="chip" data-kb="300" data-w="1200" data-fit="contain">블로그 가로 1200px · 300KB</button>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" id="resizeRun" class="btn btn-primary btn-inline" hidden>다시 처리</button>
+    </div>
+
+    <p id="resizeStatus" class="status" aria-live="polite" hidden></p>
+    <p id="resizeNote" class="note" hidden></p>
+
+    <div id="resizeResult" class="result-card" hidden>
+      <div class="result-head">
+        <span id="resizeOutName" class="result-name"></span>
+        <span id="resizeBadge" class="badge badge-ok"></span>
+      </div>
+      <dl class="stat-grid">
+        <div class="stat"><dt>원본 용량</dt><dd id="resizeOrigSize">-</dd></div>
+        <div class="stat"><dt>결과 용량</dt><dd id="resizeNewSize">-</dd></div>
+        <div class="stat"><dt>픽셀 크기</dt><dd id="resizeDims">-</dd></div>
+        <div class="stat"><dt>적용 품질</dt><dd id="resizeQuality">-</dd></div>
+      </dl>
+      <div class="preview-wrap">
+        <img id="resizePreview" class="preview-img" alt="용량과 규격을 맞춘 사진 미리보기">
+      </div>
+      <div class="btn-row">
+        <a id="resizeDownload" class="btn btn-primary btn-inline" href="#" download>결과 다운로드</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot ad-slot-b" aria-label="광고"></div>
+
+  <section class="guide" aria-labelledby="guide-heading">
+    <h2 id="guide-heading">왜 사진 용량과 픽셀 규격을 맞춰야 하나요</h2>
+    <p>정부24·고용24·병무청·취업 포털·쇼핑몰 같은 곳은 사진을 올릴 때 <strong>“100KB 이하”</strong>, <strong>“3×4cm(354×472px)”</strong>처럼 용량과 크기를 함께 제한합니다. 휴대폰으로 찍은 사진은 보통 2~5MB라 그대로는 접수되지 않고, 규격이 맞지 않으면 “사진을 다시 등록하세요”라는 안내만 반복됩니다.</p>
+    <p>이 도구는 사진을 브라우저 안에서 다시 그려 저장하는 방식으로 두 가지를 한 번에 맞춥니다. 목표 용량을 적고, 필요하면 가로·세로 픽셀을 적은 뒤 사진을 올리면 결과가 바로 나옵니다. 목표 용량에 맞추기 위해 JPG 품질을 자동으로 여러 단계 시험하며, 픽셀을 지정하지 않은 경우에만 크기를 조금씩 줄여가며 용량을 맞춥니다.</p>
+
+    <h3 style="font-family:var(--font-display);font-size:1.15rem;margin-top:28px;">사용 순서</h3>
+    <ol class="guide-steps">
+      <li><strong>① 규격 확인</strong> — 제출처가 안내한 용량(KB)과 픽셀을 확인하고, 비슷한 프리셋 버튼을 먼저 눌러 보세요.</li>
+      <li><strong>② 사진 선택</strong> — 위 영역에 사진을 끌어다 놓거나 클릭해서 고릅니다. HEIC도 그대로 올릴 수 있습니다.</li>
+      <li><strong>③ 결과 확인·다운로드</strong> — 결과 용량이 목표 이하인지 배지로 확인하고 다운로드합니다. 원본 파일은 그대로 남습니다.</li>
+    </ol>
+
+    <div class="table-wrap">
+      <table class="spec-table">
+        <caption>자주 쓰는 사진 규격 참고표 (300dpi 기준 · 제출처마다 다를 수 있음)</caption>
+        <thead>
+          <tr><th>용도</th><th>권장 픽셀</th><th>참고 용량</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>증명사진 3×4cm</strong></td><td>354×472px</td><td>50~100KB</td></tr>
+          <tr><td><strong>여권·비자 3.5×4.5cm</strong></td><td>413×531px</td><td>200~500KB</td></tr>
+          <tr><td><strong>반명함 3×4cm</strong></td><td>354×472px</td><td>50KB 이하</td></tr>
+          <tr><td><strong>스마트스토어 대표 이미지</strong></td><td>1000×1000px 이상</td><td>500KB 이하 권장</td></tr>
+          <tr><td><strong>블로그·카페 본문</strong></td><td>가로 1200px</td><td>200~300KB</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>용량이 잘 안 줄어들 때.</strong> 이미 압축된 작은 사진은 더 줄일 여지가 거의 없습니다. 이때는 목표 KB를 10~20KB 올리거나, 픽셀 칸을 비우고 다시 시도해 보세요. 규격 픽셀이 정해진 서류라면 픽셀을 지키는 것이 우선이므로, 도구가 목표 용량에 못 미치면 그 사실을 그대로 알려 줍니다.</p>
+    <p><strong>화질에 대해.</strong> JPG는 저장할 때마다 손실이 조금씩 생깁니다. 한 번 줄인 사진을 여러 번 다시 줄이면 눈에 띄게 뭉개질 수 있으니, 항상 원본에서 한 번에 원하는 규격으로 만드는 것이 좋습니다. 투명 배경이 꼭 필요하면 이 도구 대신 <a href="/webp-to-jpg">WebP·PNG 변환기</a>에서 PNG를 선택하세요.</p>
+    <p><strong>개인정보.</strong> 사진을 올린다는 말이 부담스럽다면 이 점은 안심하셔도 됩니다. 이 페이지는 파일을 서버로 보내지 않고, 브라우저가 가진 Canvas 기능으로 기기 안에서만 다시 저장합니다. 신분증·증명사진처럼 민감한 사진도 같은 방식으로 처리됩니다. 사진에 남은 촬영 위치까지 지우고 싶다면 <a href="/exif-remove">GPS·EXIF 삭제 도구</a>를 이어서 사용하세요.</p>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">자주 묻는 질문</h2>
+
+    <details>
+      <summary>용량이 목표 KB 이하로 줄지 않아요.</summary>
+      <p>가로·세로 픽셀을 지정했다면 규격을 지키기 위해 크기를 줄이지 않습니다. 규격이 정해지지 않은 사진이라면 픽셀 칸을 비우고 다시 시도하세요. 그래도 줄지 않으면 목표 KB를 10~20KB 올리거나 가로 픽셀을 1000px 이하로 지정해 보세요.</p>
+    </details>
+
+    <details>
+      <summary>증명사진 3×4cm는 몇 픽셀인가요?</summary>
+      <p>300dpi 기준으로 354×472픽셀입니다. 여권용 3.5×4.5cm는 413×531픽셀입니다. 기관마다 요구하는 픽셀과 용량이 조금씩 다르므로, 접수 전에 제출처 안내문의 숫자를 그대로 입력하는 것이 가장 안전합니다.</p>
+    </details>
+
+    <details>
+      <summary>사진이 깨져 보이는데 괜찮나요?</summary>
+      <p>목표 용량이 매우 작으면 JPG 품질이 낮아져 흐려질 수 있습니다. 접수용이라면 결과 미리보기를 확인한 뒤, 필요하면 목표 KB를 조금 높여 다시 처리하세요. 원본은 변경되지 않으므로 몇 번이든 다시 시도할 수 있습니다.</p>
+    </details>
+
+    <details>
+      <summary>아이폰 HEIC 사진도 줄일 수 있나요?</summary>
+      <p>네. HEIC/HEIF 파일을 그대로 올리면 브라우저 안에서 먼저 JPG로 풀어낸 뒤 목표 용량과 규격에 맞춰 다시 저장합니다. 파일은 서버로 전송되지 않으며, HEIC 디코딩에는 heic2any(libheif)를 사용합니다.</p>
+    </details>
+
+    <details>
+      <summary>사진이 서버에 저장되나요?</summary>
+      <p>아니요. 모든 처리는 이용자의 브라우저 메모리 안에서 이루어지며 페이지를 닫으면 결과물도 사라집니다. 페이지를 한 번 연 뒤에는 인터넷 연결을 끊어도 변환이 동작합니다.</p>
+    </details>
+  </section>
+
+  <div class="ad-slot ad-slot-c" aria-label="광고"></div>
+
+  <section class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">관련 도구</h2>
+    <ul class="related-list">
+      <li><a href="/">HEIC → JPG 변환기</a></li>
+      <li><a href="/webp-to-jpg">WebP·AVIF → JPG/PNG</a></li>
+      <li><a href="/exif-remove">GPS·EXIF 삭제</a></li>
+      <li><a href="/tools">도구 전체 보기</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cols">
+      <div>
+        <p class="footer-title">도구</p>
+        <nav aria-label="도구 목록">
+          <a href="/">HEIC → JPG</a>
+          <a href="/resize-kb">사진 용량 줄이기</a>
+          <a href="/webp-to-jpg">WebP·AVIF → JPG/PNG</a>
+          <a href="/exif-remove">GPS·EXIF 삭제</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-title">사이트</p>
+        <nav aria-label="사이트 안내">
+          <a href="/tools">도구 전체</a>
+          <a href="/about">소개</a>
+          <a href="/contact">문의</a>
+          <a href="/privacy">개인정보처리방침</a>
+          <a href="/terms">이용약관</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-title">Language</p>
+        <nav aria-label="언어 선택">
+          <a href="/index-en" hreflang="en" lang="en">English</a>
+        </nav>
+      </div>
+    </div>
+    <p class="footer-credit">모든 이미지 처리는 브라우저에서만 이루어집니다. HEIC 디코딩에 <a href="https://github.com/alexcorvi/heic2any" target="_blank" rel="noopener">heic2any</a>(libheif, LGPL)를 사용합니다.</p>
+    <p class="footer-copy">© 2026 lheic.com</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+<script src="tools.js"></script>
+<script src="resize-kb.js"></script>
+</body>
+</html>

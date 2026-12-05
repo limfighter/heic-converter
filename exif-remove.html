@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사진 위치정보(GPS)·EXIF 삭제 - 개인정보 제거 도구 | lheic</title>
+<meta name="description" content="아이폰·안드로이드 사진에 담긴 촬영 위치(GPS)·기기 정보·촬영 시각(EXIF)을 브라우저에서 제거합니다. 서버 전송 없이 내 기기에서만 처리합니다.">
+<meta property="og:title" content="사진 위치정보(GPS)·EXIF 삭제 | lheic">
+<meta property="og:description" content="사진에 숨은 촬영 위치와 기기 정보를 제거합니다. 중고거래·SNS 게시 전에 확인하세요. 파일은 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://lheic.com/exif-remove">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lheic.com/favicon-180.png">
+<link rel="canonical" href="https://lheic.com/exif-remove">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon-32.png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "사진 GPS·EXIF 메타데이터 삭제",
+  "url": "https://lheic.com/exif-remove",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Any modern browser",
+  "browserRequirements": "JavaScript와 Canvas를 지원하는 브라우저",
+  "isAccessibleForFree": true,
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "사진 파일에 남아 있는 촬영 위치(GPS)와 EXIF 메타데이터를 브라우저에서 제거하는 도구입니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "EXIF 메타데이터가 뭔가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "사진 파일 안에 함께 저장되는 촬영 정보입니다. 촬영한 기기와 렌즈, 촬영 시각, 조리개·ISO 같은 설정, 그리고 위치 서비스가 켜져 있었다면 GPS 좌표까지 들어 있습니다. 사진을 보는 화면에는 보이지 않지만 파일을 열어 보면 그대로 남아 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "위치 정보만 골라서 지울 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 도구는 사진을 새로 그려 다시 저장하는 방식이라 EXIF가 통째로 사라집니다. 위치만 남기고 기기 정보를 지우는 식의 선택 삭제는 지원하지 않으며, 개인정보 보호 목적에서는 전체 삭제가 더 안전합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "화질이 떨어지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "JPG로 다시 저장하면 손실 압축이 한 번 더 일어나 미세한 차이가 생길 수 있습니다. 기본 품질 0.92는 육안으로 구분하기 어려운 수준이며, 무손실을 원하면 출력 형식을 PNG로 선택하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "아이폰 HEIC 사진도 정리되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. HEIC/HEIF 파일을 올리면 브라우저에서 풀어낸 뒤 새 JPG로 저장하므로 촬영 위치를 포함한 메타데이터가 남지 않습니다. 파일은 서버로 전송되지 않습니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <p class="logo"><a href="/">lheic<span>.</span>com</a></p>
+      <p class="tagline">사진 도구함 · 사진은 서버로 전송되지 않습니다</p>
+    </div>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">HEIC 변환</a>
+      <a href="/resize-kb">용량 줄이기</a>
+      <a href="/webp-to-jpg">WebP 변환</a>
+      <a href="/exif-remove" aria-current="page">EXIF 삭제</a>
+      <a href="/tools">도구 전체</a>
+      <a href="/about">소개</a>
+      <a href="/contact">문의</a>
+      <a href="/index-en" hreflang="en" lang="en" class="nav-lang">English</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb" aria-label="현재 위치">
+    <a href="/">홈</a> / <a href="/tools">도구 전체</a> / <span aria-current="page">EXIF 삭제</span>
+  </nav>
+</div>
+
+<main class="container">
+  <div class="page-head">
+    <h1 class="page-title">사진 GPS·EXIF 메타데이터 삭제</h1>
+    <p class="lead">사진 파일에 숨어 있는 <strong>촬영 위치(GPS)</strong>와 <strong>기기·촬영 정보</strong>를 지웁니다. 중고거래 사진, SNS 게시, 블로그 첨부 전에 한 번 거쳐 가세요. 파일은 브라우저 밖으로 나가지 않습니다.</p>
+  </div>
+
+  <section class="tool-panel" aria-label="EXIF 삭제 도구">
+    <div id="exifDrop" class="dropzone">
+      <input type="file" id="exifInput" accept="image/*,.heic,.heif" hidden>
+      <div class="dropzone-content">
+        <p class="dropzone-title">정리할 사진을 여기에 끌어다 놓으세요</p>
+        <p class="dropzone-sub">또는 클릭해서 선택 · JPG · PNG · WebP · HEIC</p>
+      </div>
+    </div>
+
+    <p id="exifSelected" class="hint" hidden></p>
+
+    <div class="field-grid">
+      <div class="field">
+        <label for="exifFormat">출력 형식</label>
+        <select id="exifFormat">
+          <option value="jpg">JPG (호환성 우선)</option>
+          <option value="png">PNG (무손실)</option>
+        </select>
+      </div>
+      <div class="field" id="exifQualityGroup">
+        <label for="exifQuality">JPG 품질: <span id="exifQualityValue">0.92</span></label>
+        <input type="range" id="exifQuality" min="0.6" max="1" step="0.01" value="0.92">
+      </div>
+    </div>
+
+    <div id="exifBefore" class="result-card" hidden>
+      <div class="result-head">
+        <span class="result-name">원본에서 발견된 정보</span>
+        <span class="badge badge-info">제거 전</span>
+      </div>
+      <ul id="exifBeforeList" class="meta-list"></ul>
+    </div>
+
+    <p id="exifStatus" class="status" aria-live="polite" hidden></p>
+
+    <div id="exifResult" class="result-card" hidden>
+      <div class="result-head">
+        <span id="exifOutName" class="result-name"></span>
+        <span id="exifAfterBadge" class="badge badge-ok">메타데이터 제거 완료</span>
+      </div>
+      <ul id="exifAfterList" class="meta-list"></ul>
+      <div class="preview-wrap">
+        <img id="exifPreview" class="preview-img" alt="메타데이터를 제거한 사진 미리보기">
+      </div>
+      <div class="btn-row">
+        <a id="exifDownload" class="btn btn-primary btn-inline" href="#" download>정리된 사진 다운로드</a>
+      </div>
+    </div>
+
+    <p id="exifNote" class="note" hidden><strong>원본 파일은 변경되지 않습니다.</strong> 새로운 파일이 만들어지므로, 마음에 들지 않으면 원본으로 다시 시도하면 됩니다. 사진을 다시 저장하는 과정에서 EXIF가 통째로 사라지며, 위치만 골라 지우는 기능은 제공하지 않습니다.</p>
+  </section>
+
+  <div class="ad-slot ad-slot-b" aria-label="광고"></div>
+
+  <section class="guide" aria-labelledby="guide-heading">
+    <h2 id="guide-heading">사진에 남는 위치 정보, 왜 지워야 할까요</h2>
+    <p>휴대폰으로 사진을 찍으면 화면에는 보이지 않는 정보가 파일 안에 함께 저장됩니다. 이것을 EXIF라고 부르며, 촬영한 기기와 렌즈, 촬영 시각, 조리개·ISO 같은 설정이 들어갑니다. 카메라의 위치 서비스가 켜져 있었다면 <strong>촬영한 곳의 위도·경도</strong>까지 남습니다. 사진을 원본 그대로 올리면 이 정보도 함께 올라갑니다.</p>
+    <p>문제가 되는 경우는 생각보다 흔합니다. 집에서 찍은 물건 사진을 중고거래에 올리면 집 주변 위치가 드러날 수 있고, 아이 사진·반려동물 사진을 커뮤니티에 올리면 생활 반경이 노출됩니다. 블로그에 여행 사진을 올리면 집을 비운 기간과 동선이 남기도 합니다. SNS 중 일부는 업로드할 때 메타데이터를 지우지만, 모든 서비스가 그렇지는 않습니다.</p>
+
+    <h3 style="font-family:var(--font-display);font-size:1.15rem;margin-top:28px;">이 도구가 지우는 것</h3>
+    <ul class="guide-steps">
+      <li><strong>GPS 좌표</strong> — 촬영 위치(위도·경도), 방향, 고도</li>
+      <li><strong>기기 정보</strong> — 제조사, 기종, 렌즈, 소프트웨어 버전</li>
+      <li><strong>촬영 정보</strong> — 촬영 일시, 조리개, 셔터스피드, ISO, 플래시 여부</li>
+      <li><strong>기타 태그</strong> — 편집 이력, 썸네일 등 파일에 딸린 부가 정보</li>
+    </ul>
+    <p>방법은 단순합니다. 사진을 브라우저에서 다시 그려 새 파일로 저장하면, 원본에 붙어 있던 메타데이터는 따라오지 않습니다. 위쪽 <strong>“원본에서 발견된 정보”</strong>와 <strong>“제거 후”</strong> 목록에서 실제로 무엇이 사라졌는지 눈으로 확인할 수 있습니다. 이 확인 과정도 브라우저 안에서만 이루어집니다.</p>
+
+    <p><strong>알아 둘 점.</strong> 다시 저장하는 과정에서 JPG 손실 압축이 한 번 더 일어납니다. 기본 품질 0.92는 육안으로 차이를 느끼기 어려운 수준이고, 무손실을 원하면 PNG를 선택하세요. 또한 이 도구는 파일에 기록된 정보를 지우는 것이지, 사진 속 배경에 찍힌 간판이나 지형처럼 <em>보이는</em> 단서까지 지우지는 않습니다. 위치가 드러날 만한 배경이 걱정된다면 사진을 자르거나 다시 찍는 편이 확실합니다.</p>
+    <p><strong>아이폰 설정.</strong> 앞으로 찍는 사진에 위치를 남기고 싶지 않다면 <em>설정 → 개인정보 보호 및 보안 → 위치 서비스 → 카메라</em>에서 위치 접근을 끄면 됩니다. 이미 찍은 사진은 이 도구로 한 번에 정리할 수 있습니다. 사진 용량도 함께 줄이고 싶다면 <a href="/resize-kb">사진 용량 줄이기</a>를 이어서 사용하세요.</p>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">자주 묻는 질문</h2>
+
+    <details>
+      <summary>EXIF 메타데이터가 뭔가요?</summary>
+      <p>사진 파일 안에 함께 저장되는 촬영 정보입니다. 촬영한 기기와 렌즈, 촬영 시각, 조리개·ISO 같은 설정, 그리고 위치 서비스가 켜져 있었다면 GPS 좌표까지 들어 있습니다. 사진을 보는 화면에는 보이지 않지만 파일을 열어 보면 그대로 남아 있습니다.</p>
+    </details>
+
+    <details>
+      <summary>위치 정보만 골라서 지울 수 있나요?</summary>
+      <p>이 도구는 사진을 새로 그려 다시 저장하는 방식이라 EXIF가 통째로 사라집니다. 위치만 남기고 기기 정보를 지우는 식의 선택 삭제는 지원하지 않으며, 개인정보 보호 목적에서는 전체 삭제가 더 안전합니다.</p>
+    </details>
+
+    <details>
+      <summary>화질이 떨어지나요?</summary>
+      <p>JPG로 다시 저장하면 손실 압축이 한 번 더 일어나 미세한 차이가 생길 수 있습니다. 기본 품질 0.92는 육안으로 구분하기 어려운 수준이며, 무손실을 원하면 출력 형식을 PNG로 선택하세요.</p>
+    </details>
+
+    <details>
+      <summary>아이폰 HEIC 사진도 정리되나요?</summary>
+      <p>네. HEIC/HEIF 파일을 올리면 브라우저에서 풀어낸 뒤 새 JPG로 저장하므로 촬영 위치를 포함한 메타데이터가 남지 않습니다. 파일은 서버로 전송되지 않습니다.</p>
+    </details>
+
+    <details>
+      <summary>카카오톡으로 보내면 자동으로 지워지지 않나요?</summary>
+      <p>메신저에 따라 다릅니다. 일부는 전송 과정에서 메타데이터를 제거하지만, 원본 파일로 보내거나 다른 앱을 거치면 남을 수 있습니다. 확실하게 하려면 보내기 전에 이 도구로 한 번 정리해 두는 편이 안전합니다.</p>
+    </details>
+  </section>
+
+  <div class="ad-slot ad-slot-c" aria-label="광고"></div>
+
+  <section class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">관련 도구</h2>
+    <ul class="related-list">
+      <li><a href="/">HEIC → JPG 변환기</a></li>
+      <li><a href="/resize-kb">사진 용량 줄이기</a></li>
+      <li><a href="/webp-to-jpg">WebP·AVIF → JPG/PNG</a></li>
+      <li><a href="/tools">도구 전체 보기</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cols">
+      <div>
+        <p class="footer-title">도구</p>
+        <nav aria-label="도구 목록">
+          <a href="/">HEIC → JPG</a>
+          <a href="/resize-kb">사진 용량 줄이기</a>
+          <a href="/webp-to-jpg">WebP·AVIF → JPG/PNG</a>
+          <a href="/exif-remove">GPS·EXIF 삭제</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-title">사이트</p>
+        <nav aria-label="사이트 안내">
+          <a href="/tools">도구 전체</a>
+          <a href="/about">소개</a>
+          <a href="/contact">문의</a>
+          <a href="/privacy">개인정보처리방침</a>
+          <a href="/terms">이용약관</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-title">Language</p>
+        <nav aria-label="언어 선택">
+          <a href="/index-en" hreflang="en" lang="en">English</a>
+        </nav>
+      </div>
+    </div>
+    <p class="footer-credit">모든 이미지 처리는 브라우저에서만 이루어집니다. HEIC 디코딩에 <a href="https://github.com/alexcorvi/heic2any" target="_blank" rel="noopener">heic2any</a>(libheif, LGPL)를 사용합니다.</p>
+    <p class="footer-copy">© 2026 lheic.com</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+<script src="tools.js"></script>
+<script src="exif-remove.js"></script>
+</body>
+</html>
