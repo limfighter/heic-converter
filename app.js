@@ -14,8 +14,47 @@
   const PREF_FORMAT_KEY = 'pref.format';
   const PREF_QUALITY_KEY = 'pref.quality';
 
+  // ---------- UI 문구 (i18n) ----------
+  // 페이지 언어(<html lang>)에 따라 화면 문구를 고른다.
+  const I18N = {
+    ko: {
+      noFile: 'HEIC 또는 HEIF 파일을 선택해주세요.',
+      progress: (done, total) => `${done} / ${total} 변환 완료`,
+      waiting: '대기',
+      working: '변환 중',
+      done: '완료',
+      error: '실패',
+      download: '다운로드',
+      downloadZip: '전체 ZIP으로 다운로드',
+      zipBuilding: 'ZIP 생성 중…',
+      zipFailed: 'ZIP 파일 생성 중 오류가 발생했습니다.'
+    },
+    en: {
+      noFile: 'Please choose HEIC or HEIF files first.',
+      progress: (done, total) => `${done} / ${total} converted`,
+      waiting: 'Waiting',
+      working: 'Converting',
+      done: 'Done',
+      error: 'Failed',
+      download: 'Download',
+      downloadZip: 'Download all as ZIP',
+      zipBuilding: 'Creating ZIP…',
+      zipFailed: 'Something went wrong while creating the ZIP file.'
+    }
+  };
+  const uiLang = (document.documentElement.lang || 'ko').toLowerCase().startsWith('en') ? 'en' : 'ko';
+  const t = I18N[uiLang];
+
   // 변환 결과 보관 (ZIP용)
   let convertedFiles = []; // { name, blob }
+
+  // 화면 다운로드 링크에 붙인 objectURL — 새 작업을 시작할 때 해제해 메모리 누적을 막는다
+  let objectUrls = [];
+
+  function revokeObjectUrls() {
+    objectUrls.forEach(url => URL.revokeObjectURL(url));
+    objectUrls = [];
+  }
 
   // ---------- 설정 복원 ----------
   function restorePrefs() {
@@ -108,10 +147,12 @@
     const heicFiles = allFiles.filter(isHeicFile);
 
     if (heicFiles.length === 0) {
-      alert('HEIC 또는 HEIF 파일을 선택해주세요.');
+      alert(t.noFile);
       return;
     }
 
+    // 새 변환 작업 시작: 이전에 만든 objectURL을 모두 해제
+    revokeObjectUrls();
     convertedFiles = [];
     resultList.innerHTML = '';
     resultList.hidden = false;
@@ -135,7 +176,7 @@
     for (let i = 0; i < heicFiles.length; i++) {
       const file = heicFiles[i];
       const itemEl = itemEls[i];
-      setItemStatus(itemEl, 'working', '변환 중');
+      setItemStatus(itemEl, 'working', t.working);
 
       try {
         const result = await heic2any({
@@ -153,7 +194,8 @@
         convertedFiles.push({ name: outName, blob });
 
         const url = URL.createObjectURL(blob);
-        setItemStatus(itemEl, 'done', '완료', () => {
+        objectUrls.push(url);
+        setItemStatus(itemEl, 'done', t.done, () => {
           const sizeEl = itemEl.querySelector('.result-meta');
           sizeEl.textContent = `${formatBytes(file.size)} → ${formatBytes(blob.size)}`;
         });
@@ -161,7 +203,7 @@
 
       } catch (err) {
         console.error('변환 실패:', file.name, err);
-        setItemStatus(itemEl, 'error', '실패');
+        setItemStatus(itemEl, 'error', t.error);
       }
 
       done++;
@@ -181,7 +223,7 @@
         <span class="result-name">${escapeHtml(name)}</span>
         <span class="result-meta">${formatBytes(size)}</span>
       </div>
-      <span class="result-status waiting">대기</span>
+      <span class="result-status waiting">${t.waiting}</span>
     `;
     return li;
   }
@@ -198,12 +240,12 @@
     a.href = url;
     a.download = filename;
     a.className = 'result-download';
-    a.textContent = '다운로드';
+    a.textContent = t.download;
     itemEl.appendChild(a);
   }
 
   function updateProgress(done, total) {
-    statusText.textContent = `${done} / ${total} 변환 완료`;
+    statusText.textContent = t.progress(done, total);
     const pct = total === 0 ? 0 : Math.round((done / total) * 100);
     progressFill.style.width = `${pct}%`;
   }
@@ -219,7 +261,7 @@
     if (convertedFiles.length === 0) return;
 
     downloadZipBtn.disabled = true;
-    downloadZipBtn.textContent = 'ZIP 생성 중…';
+    downloadZipBtn.textContent = t.zipBuilding;
 
     try {
       const zip = new JSZip();
@@ -240,10 +282,10 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (err) {
       console.error('ZIP 생성 실패:', err);
-      alert('ZIP 파일 생성 중 오류가 발생했습니다.');
+      alert(t.zipFailed);
     } finally {
       downloadZipBtn.disabled = false;
-      downloadZipBtn.textContent = '전체 ZIP으로 다운로드';
+      downloadZipBtn.textContent = t.downloadZip;
     }
   });
 })();

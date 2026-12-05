@@ -4,9 +4,14 @@
   const isEn = path.endsWith('index-en.html') || path.endsWith('index-en') || path.endsWith('/en') || path.endsWith('/en/');
   const currentLang = isEn ? 'en' : 'ko';
 
+  // 크롤러(Googlebot·Bingbot 등) 판별 — 크롤러에게는 언어 자동 리다이렉트를 하지 않고
+  // 요청한 URL(한국어 메인)을 그대로 읽게 한다.
+  const isBot = !!navigator.webdriver ||
+    /bot|crawl|spider|slurp|googlebot/i.test(navigator.userAgent || '');
+
   // 자동 리다이렉트: 첫 방문(설정 기록 없음)이고, 현재 페이지가 사용자 언어와 안 맞을 때만
   const saved = localStorage.getItem(PREF_KEY);
-  if (!saved) {
+  if (!saved && !isBot) {
     const browserLang = (navigator.language || 'ko').toLowerCase();
     const preferKo = browserLang.startsWith('ko');
 

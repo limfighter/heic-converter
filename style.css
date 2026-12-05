@@ -66,10 +66,12 @@ body {
 }
 
 /* ---------- Ad slots ---------- */
+/* 실제 광고 스크립트가 붙기 전까지는 빈 플레이스홀더가 첫 화면을 가리지 않도록 숨깁니다.
+   광고를 연결할 때 아래 display: none을 display: flex로 바꾸면 원래 틀 그대로 나옵니다. */
 .ad-slot {
+  display: none;
   min-height: 90px;
   margin: 28px auto;
-  display: flex;
   align-items: center;
   justify-content: center;
   background: repeating-linear-gradient(
