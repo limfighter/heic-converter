@@ -47,6 +47,24 @@
     urls = [];
   }
 
+  // 확장자·MIME은 브라우저가 열지 못한 이유를 구분하는 데 쓴다.
+  function isAvif(file) {
+    const name = (file.name || '').toLowerCase();
+    return name.endsWith('.avif') || file.type === 'image/avif';
+  }
+
+  function describeFailure(file, err) {
+    if (T.isHeic(file)) {
+      return err && err.message ? err.message
+        : 'HEIC 파일을 열지 못했습니다. 파일이 손상되지 않았는지 확인해 주세요.';
+    }
+    if (isAvif(file)) {
+      return 'AVIF를 이 브라우저가 지원하지 않거나 파일이 손상되어 열지 못했습니다. 최신 Chrome·Edge·Safari에서 다시 시도하거나, 다른 형식(PNG·JPG)으로 저장한 뒤 변환해 주세요.';
+    }
+    const base = err && err.message ? `${err.message} ` : '';
+    return `${base}파일이 손상되지 않았는지, 브라우저가 지원하지 않는 형식은 아닌지 확인해 주세요.`;
+  }
+
   function setStatus(message) {
     statusEl.hidden = false;
     statusEl.textContent = message;
@@ -143,7 +161,7 @@
         failed++;
         status.className = 'result-status error';
         status.textContent = '실패';
-        row.querySelector('.result-meta').textContent = err.message || '변환 실패';
+        row.querySelector('.result-meta').textContent = describeFailure(file, err);
       }
 
       done++;

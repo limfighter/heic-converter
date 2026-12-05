@@ -68,7 +68,8 @@
 
     if (type === 2) {
       let str = '';
-      for (let i = 0; i < count; i++) {
+      // count는 파일이 주장하는 값이므로 읽는 길이를 256바이트로 제한한다.
+      for (let i = 0; i < Math.min(count, 256); i++) {
         const code = dv.getUint8(valueOffset + i);
         if (code === 0) break;
         str += String.fromCharCode(code);
@@ -177,6 +178,8 @@
         if (marker === 0xD8 || marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)) { offset += 2; continue; }
         if (marker === 0xDA || marker === 0xD9) break;
         const length = dv.getUint16(offset + 2, false);
+        // 길이가 2 미만이거나 세그먼트가 버퍼를 넘어가면 손상된 파일로 보고 순회를 멈춘다.
+        if (length < 2 || offset + 2 + length > dv.byteLength) break;
         if (marker === 0xE1 && length > 8) {
           const start = offset + 4;
           if (dv.getUint8(start) === 0x45 && dv.getUint8(start + 1) === 0x78 &&
