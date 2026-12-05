@@ -20,13 +20,68 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "HEIC → JPG 변환기",
+  "url": "https://lheic.com/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any modern browser",
+  "browserRequirements": "JavaScript와 WebAssembly를 지원하는 브라우저",
+  "isAccessibleForFree": true,
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "아이폰 HEIC 사진을 JPG·PNG로 브라우저 안에서 변환하는 무료 도구입니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "HEIC 파일이 뭔가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "애플이 아이폰 6s 이후 기본 사진 형식으로 채택한 이미지 포맷입니다. 같은 화질에서 JPG보다 파일 용량이 절반 정도로 작지만, 윈도우나 일부 웹사이트·앱에서는 바로 열리지 않을 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "이 사이트에 사진을 올리면 서버에 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 변환기는 파일을 서버로 전송하지 않습니다. 브라우저 내부에서 동작하는 변환 엔진(WebAssembly)을 이용해 내 컴퓨터 안에서만 변환이 이루어지며, 페이지를 닫으면 모든 데이터가 사라집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "변환하면 화질이 떨어지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "PNG로 변환하면 무손실로 원본 화질이 그대로 유지됩니다. JPG로 변환할 경우 품질 슬라이더로 압축 정도를 조절할 수 있으며, 기본값 0.9에서는 육안으로 차이를 거의 느끼기 어렵습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "아이폰에서 처음부터 JPG로 사진을 찍을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 아이폰의 설정 → 카메라 → 포맷에서 '높은 호환성'을 선택하면 이후 촬영하는 사진이 HEIC 대신 JPG로 저장됩니다. 단, 파일 용량이 다소 커질 수 있습니다." }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
 <header class="site-header">
-  <div class="container">
-    <h1 class="logo">HEIC<span>→</span>JPG 변환기</h1>
-    <p class="tagline">사진이 서버에 업로드되지 않습니다 · 내 브라우저에서 바로 변환</p>
+  <div class="container header-inner">
+    <div class="brand">
+      <h1 class="logo">HEIC<span>→</span>JPG 변환기</h1>
+      <p class="tagline">사진이 서버에 업로드되지 않습니다 · 내 브라우저에서 바로 변환</p>
+    </div>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/" aria-current="page">HEIC 변환</a>
+      <a href="/resize-kb">용량 줄이기</a>
+      <a href="/webp-to-jpg">WebP 변환</a>
+      <a href="/exif-remove">EXIF 삭제</a>
+      <a href="/tools">도구 전체</a>
+      <a href="/about">소개</a>
+      <a href="/contact">문의</a>
+      <a href="/index-en" hreflang="en" lang="en" class="nav-lang">English</a>
+    </nav>
   </div>
 </header>
 
@@ -137,14 +192,38 @@
 
 <footer class="site-footer">
   <div class="container">
-    <nav class="footer-links">
-      <a href="/privacy">개인정보처리방침</a>
-      <a href="/terms">이용약관</a>
-    </nav>
+    <div class="footer-cols">
+      <div>
+        <p class="footer-title">도구</p>
+        <nav aria-label="도구 목록">
+          <a href="/">HEIC → JPG</a>
+          <a href="/resize-kb">사진 용량 줄이기</a>
+          <a href="/webp-to-jpg">WebP·AVIF → JPG/PNG</a>
+          <a href="/exif-remove">GPS·EXIF 삭제</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-title">사이트</p>
+        <nav aria-label="사이트 안내">
+          <a href="/tools">도구 전체</a>
+          <a href="/about">소개</a>
+          <a href="/contact">문의</a>
+          <a href="/privacy">개인정보처리방침</a>
+          <a href="/terms">이용약관</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-title">Language</p>
+        <nav aria-label="언어 선택">
+          <a href="/index-en" hreflang="en" lang="en">English</a>
+        </nav>
+      </div>
+    </div>
     <p class="footer-credit">
       이미지 디코딩에 <a href="https://github.com/alexcorvi/heic2any" target="_blank" rel="noopener">heic2any</a>
       (libheif, LGPL) 및 <a href="https://github.com/Stuk/jszip" target="_blank" rel="noopener">JSZip</a>(MIT)을 사용합니다.
     </p>
+    <p class="footer-copy">© 2026 lheic.com</p>
   </div>
 </footer>
 

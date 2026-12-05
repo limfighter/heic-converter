@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사진 도구 모음 - HEIC·용량·WebP·EXIF 무료 도구 | lheic</title>
+<meta name="description" content="아이폰 HEIC 변환, 사진 용량(KB)·증명사진 규격 맞추기, WebP·AVIF 변환, GPS·EXIF 삭제까지. 모두 브라우저에서만 처리하는 무료 사진 도구 4종을 한눈에 정리했습니다.">
+<meta property="og:title" content="사진 도구 모음 - HEIC·용량·WebP·EXIF 무료 도구 | lheic">
+<meta property="og:description" content="한국 실무·서류·쇼핑몰 사진 문제를 해결하는 무료 브라우저 도구 4종.">
+<meta property="og:url" content="https://lheic.com/tools">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lheic.com/favicon-180.png">
+<link rel="canonical" href="https://lheic.com/tools">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon-32.png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "lheic.com 사진 도구함",
+  "url": "https://lheic.com/tools",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any modern browser",
+  "isAccessibleForFree": true,
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "HEIC 변환, 사진 용량·규격 맞추기, WebP·AVIF 변환, GPS·EXIF 삭제를 제공하는 무료 브라우저 사진 도구 모음입니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "어떤 도구를 먼저 써야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아이폰 사진이 PC나 사이트에서 열리지 않으면 HEIC 변환, 용량 제한에 걸리면 사진 용량 줄이기, WebP·AVIF 파일이 첨부되지 않으면 WebP 변환, 중고거래·SNS에 올리기 전 위치가 걱정되면 GPS·EXIF 삭제를 쓰면 됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "도구를 이어서 사용할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 예를 들어 HEIC 사진을 JPG로 바꾼 뒤 그 파일을 용량 줄이기에 다시 올리고, 마지막으로 EXIF 삭제를 거치면 됩니다. 각 단계에서 원본이 아니라 직전 결과 파일을 올리면 됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "모든 도구가 무료인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 회원가입도, 결제도 없습니다. 사이트 운영을 위해 광고를 게재할 수 있지만 도구 기능은 모두 무료로 제공됩니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <p class="logo"><a href="/">lheic<span>.</span>com</a></p>
+      <p class="tagline">사진 도구함 · 사진은 서버로 전송되지 않습니다</p>
+    </div>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/">HEIC 변환</a>
+      <a href="/resize-kb">용량 줄이기</a>
+      <a href="/webp-to-jpg">WebP 변환</a>
+      <a href="/exif-remove">EXIF 삭제</a>
+      <a href="/tools" aria-current="page">도구 전체</a>
+      <a href="/about">소개</a>
+      <a href="/contact">문의</a>
+      <a href="/index-en" hreflang="en" lang="en" class="nav-lang">English</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb" aria-label="현재 위치">
+    <a href="/">홈</a> / <span aria-current="page">도구 전체</span>
+  </nav>
+</div>
+
+<main class="container">
+  <div class="page-head">
+    <h1 class="page-title">사진 도구 모음</h1>
+    <p class="lead">아이폰 사진 호환, 서류·쇼핑몰 업로드 용량, WebP 첨부, 위치 정보 노출까지. 한국에서 사진으로 막히는 네 가지 상황을 브라우저 안에서만 해결하는 도구입니다.</p>
+  </div>
+
+  <ul class="tool-list">
+    <li>
+      <a class="tool-card" href="/">
+        <span class="tool-name">HEIC → JPG 변환</span>
+        <p class="tool-desc">아이폰 사진(.HEIC)이 PC·웹사이트에서 열리지 않을 때 JPG/PNG로 바꿉니다. 여러 장 동시 변환, ZIP 다운로드.</p>
+        <span class="tool-go">도구 열기 →</span>
+      </a>
+    </li>
+    <li>
+      <a class="tool-card" href="/resize-kb">
+        <span class="tool-name">사진 용량·규격 맞추기</span>
+        <p class="tool-desc">“100KB 이하”, “3×4cm(354×472px)” 같은 제출 규격에 맞춰 용량과 픽셀을 한 번에 조정합니다.</p>
+        <span class="tool-go">도구 열기 →</span>
+      </a>
+    </li>
+    <li>
+      <a class="tool-card" href="/webp-to-jpg">
+        <span class="tool-name">WebP·AVIF → JPG/PNG</span>
+        <p class="tool-desc">웹에서 저장한 WebP·AVIF 이미지를 한글·오피스·업로드 사이트가 받는 형식으로 변환합니다.</p>
+        <span class="tool-go">도구 열기 →</span>
+      </a>
+    </li>
+    <li>
+      <a class="tool-card" href="/exif-remove">
+        <span class="tool-name">GPS·EXIF 삭제</span>
+        <p class="tool-desc">사진에 숨은 촬영 위치와 기기 정보를 제거합니다. 제거 전후를 화면에서 직접 확인할 수 있습니다.</p>
+        <span class="tool-go">도구 열기 →</span>
+      </a>
+    </li>
+  </ul>
+
+  <section class="guide" aria-labelledby="when-heading">
+    <h2 id="when-heading">상황별로 어떤 도구를 쓸까요</h2>
+    <div class="table-wrap">
+      <table class="spec-table">
+        <caption>자주 겪는 문제와 해결 도구</caption>
+        <thead>
+          <tr><th>상황</th><th>쓸 도구</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>아이폰 사진이 윈도우 PC에서 안 열린다</td><td><a href="/">HEIC → JPG 변환</a></td></tr>
+          <tr><td>지원서·관공서 사이트가 “100KB 이하”라며 거절한다</td><td><a href="/resize-kb">사진 용량 줄이기</a></td></tr>
+          <tr><td>증명사진을 3×4cm 규격으로 내야 한다</td><td><a href="/resize-kb">사진 용량·규격 맞추기</a></td></tr>
+          <tr><td>쇼핑몰·블로그에서 WebP 파일을 첨부할 수 없다</td><td><a href="/webp-to-jpg">WebP·AVIF 변환</a></td></tr>
+          <tr><td>중고거래 사진에 집 위치가 남는 게 걱정된다</td><td><a href="/exif-remove">GPS·EXIF 삭제</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>도구를 이어서 쓰는 순서.</strong> 아이폰 사진을 서류에 내는 경우라면 ① HEIC → JPG로 형식을 바꾸고, ② 그 JPG를 용량·규격 맞추기에서 <code>354×472px · 100KB</code>로 조정하고, ③ 게시 전에 GPS·EXIF 삭제를 한 번 거치면 됩니다. 세 도구 모두 파일을 서버로 보내지 않으므로 신분증·증명사진 같은 민감한 사진도 같은 방식으로 처리됩니다.</p>
+
+    <p><strong>규격은 제출처가 기준입니다.</strong> 아래 표는 300dpi 기준으로 흔히 쓰이는 값을 정리한 참고값입니다. 기관·플랫폼마다 요구하는 픽셀과 용량이 다르므로, 접수 화면에 적힌 숫자를 그대로 입력하는 것이 가장 안전합니다.</p>
+
+    <div class="table-wrap">
+      <table class="spec-table">
+        <caption>사진 규격 참고표 (참고값 · 제출처 안내문 확인)</caption>
+        <thead>
+          <tr><th>용도</th><th>픽셀</th><th>용량</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>증명사진 3×4cm</td><td>354×472px</td><td>50~100KB</td></tr>
+          <tr><td>여권·비자 3.5×4.5cm</td><td>413×531px</td><td>200~500KB</td></tr>
+          <tr><td>스마트스토어 대표 이미지</td><td>1000×1000px 이상</td><td>500KB 이하 권장</td></tr>
+          <tr><td>인스타그램 정사각</td><td>1080×1080px</td><td>1MB 이하</td></tr>
+          <tr><td>블로그 본문</td><td>가로 1200px</td><td>200~300KB</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">자주 묻는 질문</h2>
+
+    <details>
+      <summary>어떤 도구를 먼저 써야 하나요?</summary>
+      <p>아이폰 사진이 PC나 사이트에서 열리지 않으면 HEIC 변환, 용량 제한에 걸리면 사진 용량 줄이기, WebP·AVIF 파일이 첨부되지 않으면 WebP 변환, 중고거래·SNS에 올리기 전 위치가 걱정되면 GPS·EXIF 삭제를 쓰면 됩니다.</p>
+    </details>
+
+    <details>
+      <summary>도구를 이어서 사용할 수 있나요?</summary>
+      <p>네. 예를 들어 HEIC 사진을 JPG로 바꾼 뒤 그 파일을 용량 줄이기에 다시 올리고, 마지막으로 EXIF 삭제를 거치면 됩니다. 각 단계에서 원본이 아니라 직전 결과 파일을 올리면 됩니다.</p>
+    </details>
+
+    <details>
+      <summary>모든 도구가 무료인가요?</summary>
+      <p>네. 회원가입도, 결제도 없습니다. 사이트 운영을 위해 광고를 게재할 수 있지만 도구 기능은 모두 무료로 제공됩니다.</p>
+    </details>
+
+    <details>
+      <summary>파일이 서버에 저장되나요?</summary>
+      <p>아니요. 네 도구 모두 브라우저의 JavaScript·Canvas·WebAssembly로만 동작하며, 파일을 전송하거나 보관하지 않습니다. 자세한 내용은 <a href="/privacy">개인정보처리방침</a>에 정리해 두었습니다.</p>
+    </details>
+  </section>
+
+  <div class="ad-slot ad-slot-c" aria-label="광고"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cols">
+      <div>
+        <p class="footer-title">도구</p>
+        <nav aria-label="도구 목록">
+          <a href="/">HEIC → JPG</a>
+          <a href="/resize-kb">사진 용량 줄이기</a>
+          <a href="/webp-to-jpg">WebP·AVIF → JPG/PNG</a>
+          <a href="/exif-remove">GPS·EXIF 삭제</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-title">사이트</p>
+        <nav aria-label="사이트 안내">
+          <a href="/tools">도구 전체</a>
+          <a href="/about">소개</a>
+          <a href="/contact">문의</a>
+          <a href="/privacy">개인정보처리방침</a>
+          <a href="/terms">이용약관</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-title">Language</p>
+        <nav aria-label="언어 선택">
+          <a href="/index-en" hreflang="en" lang="en">English</a>
+        </nav>
+      </div>
+    </div>
+    <p class="footer-credit">모든 이미지 처리는 브라우저에서만 이루어집니다.</p>
+    <p class="footer-copy">© 2026 lheic.com</p>
+  </div>
+</footer>
+
+</body>
+</html>

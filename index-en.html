@@ -20,13 +20,68 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "HEIC to JPG Converter",
+  "url": "https://lheic.com/index-en",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any modern browser",
+  "browserRequirements": "A browser with JavaScript and WebAssembly",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Convert iPhone HEIC photos to JPG or PNG entirely in your browser, with no upload."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a HEIC file?",
+      "acceptedAnswer": { "@type": "Answer", "text": "HEIC is the default photo format on iPhones running iOS 11 and later. It stores images at roughly half the file size of JPG at the same quality, but it is not fully supported by Windows, some websites, and many apps." }
+    },
+    {
+      "@type": "Question",
+      "name": "If I upload a photo here, is it stored on a server?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. This converter never sends your files to a server. It runs a conversion engine (WebAssembly) directly in your browser, so everything happens on your own device and disappears the moment you close the page." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does converting reduce image quality?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Converting to PNG is lossless. Converting to JPG uses the quality slider to control compression; at the default value of 0.9 the difference is essentially invisible." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make my iPhone take JPG photos instead of HEIC?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Go to Settings → Camera → Formats and select Most Compatible. New photos will be saved as JPG instead of HEIC, though file sizes will be somewhat larger." }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
 <header class="site-header">
-  <div class="container">
-    <h1 class="logo">HEIC<span>→</span>JPG converter</h1>
-    <p class="tagline">Your photos are never uploaded · Converted right in your browser</p>
+  <div class="container header-inner">
+    <div class="brand">
+      <h1 class="logo">HEIC<span>→</span>JPG converter</h1>
+      <p class="tagline">Your photos are never uploaded · Converted right in your browser</p>
+    </div>
+    <nav class="site-nav" aria-label="Main menu">
+      <a href="/index-en" aria-current="page">HEIC to JPG</a>
+      <a href="/resize-kb">Resize (KB)</a>
+      <a href="/webp-to-jpg">WebP converter</a>
+      <a href="/exif-remove">Remove EXIF</a>
+      <a href="/tools">All tools</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/" hreflang="ko" lang="ko" class="nav-lang">한국어</a>
+    </nav>
   </div>
 </header>
 
@@ -137,14 +192,38 @@
 
 <footer class="site-footer">
   <div class="container">
-    <nav class="footer-links">
-      <a href="/privacy">Privacy policy</a>
-      <a href="/terms">Terms of use</a>
-    </nav>
+    <div class="footer-cols">
+      <div>
+        <p class="footer-title">Tools</p>
+        <nav aria-label="Tools">
+          <a href="/">HEIC → JPG</a>
+          <a href="/resize-kb">Resize photos (KB)</a>
+          <a href="/webp-to-jpg">WebP·AVIF → JPG/PNG</a>
+          <a href="/exif-remove">Remove GPS·EXIF</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-title">Site</p>
+        <nav aria-label="Site links">
+          <a href="/tools">All tools</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+          <a href="/privacy">Privacy policy</a>
+          <a href="/terms">Terms of use</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-title">Language</p>
+        <nav aria-label="Language">
+          <a href="/" hreflang="ko" lang="ko">한국어</a>
+        </nav>
+      </div>
+    </div>
     <p class="footer-credit">
       Image decoding powered by <a href="https://github.com/alexcorvi/heic2any" target="_blank" rel="noopener">heic2any</a>
       (libheif, LGPL) and <a href="https://github.com/Stuk/jszip" target="_blank" rel="noopener">JSZip</a> (MIT).
     </p>
+    <p class="footer-copy">© 2026 lheic.com</p>
   </div>
 </footer>
 
